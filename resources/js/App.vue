@@ -85,6 +85,10 @@ function toggleTask(id) {
 function deleteTask(id) {
   tasks.value = tasks.value.filter(t => t.id !== id)
 }
+
+function clearCompleted() {
+  tasks.value = tasks.value.filter(t => !t.done)
+}
 </script>
 
 <template>
@@ -144,6 +148,8 @@ function deleteTask(id) {
       </div>
       <p v-if="message" class="message">{{ message }}</p>
     </section>
+
+    <button v-if="doneTasks" type="button" class="clear" @click="clearCompleted">Clear completed</button>
 
     <!-- 2/4/5. DATA DISPLAY + CONDITIONAL + LIST RENDERING -->
     <div class="section-head">
@@ -211,6 +217,7 @@ button { cursor: pointer; border: 0; border-radius: 8px; }
 .filters button { padding: 6px 12px; background: #fff; border: 1px solid var(--line); color: var(--ink); }
 .filters button.active { background: var(--blue); border-color: var(--blue); color: #fff; }
 .search { width: 100%; height: 44px; padding: 0 12px; margin-bottom: 12px; border: 1px solid #aab2cf; border-radius: 8px; }
+.clear { margin-top: 12px; padding: 8px 14px; background: #fff; color: var(--red); border: 1px solid var(--red); }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 @media (max-width: 600px) {
   .page { padding-top: 24px; }
