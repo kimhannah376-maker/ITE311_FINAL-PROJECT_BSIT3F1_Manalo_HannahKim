@@ -37,7 +37,12 @@ const remainingHours = computed(() =>
 // ---------- Watcher ----------
 watch(progress, (newVal) => {
   message.value = newVal === 100 ? '🎉 All tasks completed!' : ''
-})
+}, { immediate: true })
+
+// Save tasks every time the list changes
+watch(tasks, (list) => {
+  localStorage.setItem('tasks', JSON.stringify(list))
+}, { deep: true })
 
 // ---------- Event Methods / Event Handling ----------
 function addTask() {
