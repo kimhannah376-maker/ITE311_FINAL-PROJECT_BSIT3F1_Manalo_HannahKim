@@ -1,7 +1,7 @@
 # Student Task Manager
 
 **Student Name:** Hannah Kim Manalo  
-**Course and Section:** BSIT - [SECTION]  
+**Course and Section:** BSIT -.gitignore  
 **Subject:** Web System and Technologies 2
 
 ## Project Description
