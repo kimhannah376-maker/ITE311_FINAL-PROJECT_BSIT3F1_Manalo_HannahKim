@@ -10,8 +10,17 @@ const hours = ref(1)
 const error = ref('')            // used for Form Validation
 const showStats = ref(true)      // used for v-show
 const message = ref('')          // updated by the watcher
-const tasks = ref([])            // Array of Objects
-let nextId = 1
+const tasks = ref(loadTasks())   // Array of Objects
+let nextId = Math.max(0, ...tasks.value.map(t => t.id)) + 1
+
+// ---------- Load saved tasks ----------
+function loadTasks() {
+  try {
+    return JSON.parse(localStorage.getItem('tasks')) || []
+  } catch {
+    return []
+  }
+}
 
 // ---------- computed() / Reactive Calculations ----------
 const totalTasks = computed(() => tasks.value.length)
