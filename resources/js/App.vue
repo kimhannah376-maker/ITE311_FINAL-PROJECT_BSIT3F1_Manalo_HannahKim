@@ -10,8 +10,17 @@ const hours = ref(1)
 const error = ref('')            // used for Form Validation
 const showStats = ref(true)      // used for v-show
 const message = ref('')          // updated by the watcher
-const tasks = ref([])            // Array of Objects
-let nextId = 1
+const tasks = ref(loadTasks())   // Array of Objects
+let nextId = Math.max(0, ...tasks.value.map(t => t.id)) + 1
+
+// ---------- Load saved tasks ----------
+function loadTasks() {
+  try {
+    return JSON.parse(localStorage.getItem('tasks')) || []
+  } catch {
+    return []
+  }
+}
 
 // ---------- computed() / Reactive Calculations ----------
 const totalTasks = computed(() => tasks.value.length)
@@ -25,10 +34,25 @@ const remainingHours = computed(() =>
   tasks.value.filter(t => !t.done).reduce((sum, t) => sum + t.hours, 0)
 )
 
+// ---------- Filter ----------
+const filter = ref('All')
+const search = ref('')
+const visibleTasks = computed(() =>
+  tasks.value.filter(t =>
+    (filter.value === 'All' || (filter.value === 'Done' ? t.done : !t.done)) &&
+    t.title.toLowerCase().includes(search.value.trim().toLowerCase())
+  )
+)
+
 // ---------- Watcher ----------
 watch(progress, (newVal) => {
   message.value = newVal === 100 ? '🎉 All tasks completed!' : ''
-})
+}, { immediate: true })
+
+// Save tasks every time the list changes
+watch(tasks, (list) => {
+  localStorage.setItem('tasks', JSON.stringify(list))
+}, { deep: true })
 
 // ---------- Event Methods / Event Handling ----------
 function addTask() {
@@ -124,11 +148,18 @@ function deleteTask(id) {
     <!-- 2/4/5. DATA DISPLAY + CONDITIONAL + LIST RENDERING -->
     <div class="section-head">
       <h2>Task list</h2>
+      <div class="filters">
+        <button v-for="f in ['All', 'Pending', 'Done']" :key="f" type="button"
+          :class="{ active: filter === f }" :aria-pressed="filter === f" @click="filter = f">{{ f }}</button>
+      </div>
     </div>
+    <input v-if="tasks.length" v-model="search" class="search" type="search"
+      placeholder="Search tasks" aria-label="Search tasks" />
     <p v-if="tasks.length === 0" class="empty">No tasks yet. Add your first one using the form above.</p>
+    <p v-else-if="visibleTasks.length === 0" class="empty">No matching tasks.</p>
     <ul v-else class="list">
       <TaskItem
-        v-for="task in tasks"
+        v-for="task in visibleTasks"
         :key="task.id"
         :task="task"
         @toggle="toggleTask"
@@ -176,6 +207,10 @@ button { cursor: pointer; border: 0; border-radius: 8px; }
 .message { margin: 14px 0 0; color: var(--mint); font-weight: 600; }
 .empty { margin: 0; padding: 32px 16px; text-align: center; color: var(--muted);
          border: 2px dashed #bcc4de; border-radius: 14px; }
+.filters { display: flex; gap: 6px; }
+.filters button { padding: 6px 12px; background: #fff; border: 1px solid var(--line); color: var(--ink); }
+.filters button.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+.search { width: 100%; height: 44px; padding: 0 12px; margin-bottom: 12px; border: 1px solid #aab2cf; border-radius: 8px; }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 @media (max-width: 600px) {
   .page { padding-top: 24px; }
