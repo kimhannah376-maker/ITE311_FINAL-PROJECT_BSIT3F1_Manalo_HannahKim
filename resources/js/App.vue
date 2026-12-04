@@ -83,10 +83,12 @@ function toggleTask(id) {
 }
 
 function deleteTask(id) {
+  if (!confirm('Delete this task?')) return
   tasks.value = tasks.value.filter(t => t.id !== id)
 }
 
 function clearCompleted() {
+  if (!confirm('Remove all completed tasks?')) return
   tasks.value = tasks.value.filter(t => !t.done)
 }
 </script>

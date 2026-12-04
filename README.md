@@ -20,6 +20,7 @@ A web app that helps students organize tasks, set priorities, track study hours,
 - Progress summary
 - Tasks stay saved after refreshing the page
 - Filter (All, Pending, Done) and search tasks
+- Clear completed tasks, with confirmation before deleting
 
 ## How to Run
 1. `composer install` and `npm install`
