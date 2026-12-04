@@ -36,9 +36,11 @@ const remainingHours = computed(() =>
 
 // ---------- Filter ----------
 const filter = ref('All')
+const search = ref('')
 const visibleTasks = computed(() =>
   tasks.value.filter(t =>
-    filter.value === 'All' || (filter.value === 'Done' ? t.done : !t.done)
+    (filter.value === 'All' || (filter.value === 'Done' ? t.done : !t.done)) &&
+    t.title.toLowerCase().includes(search.value.trim().toLowerCase())
   )
 )
 
@@ -151,6 +153,8 @@ function deleteTask(id) {
           :class="{ active: filter === f }" :aria-pressed="filter === f" @click="filter = f">{{ f }}</button>
       </div>
     </div>
+    <input v-if="tasks.length" v-model="search" class="search" type="search"
+      placeholder="Search tasks" aria-label="Search tasks" />
     <p v-if="tasks.length === 0" class="empty">No tasks yet. Add your first one using the form above.</p>
     <p v-else-if="visibleTasks.length === 0" class="empty">No matching tasks.</p>
     <ul v-else class="list">
@@ -206,6 +210,7 @@ button { cursor: pointer; border: 0; border-radius: 8px; }
 .filters { display: flex; gap: 6px; }
 .filters button { padding: 6px 12px; background: #fff; border: 1px solid var(--line); color: var(--ink); }
 .filters button.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+.search { width: 100%; height: 44px; padding: 0 12px; margin-bottom: 12px; border: 1px solid #aab2cf; border-radius: 8px; }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 @media (max-width: 600px) {
   .page { padding-top: 24px; }

@@ -1,7 +1,7 @@
 # Student Task Manager
 
 **Student Name:** Hannah Kim Manalo  
-**Course and Section:** BSIT -.gitignore  
+**Course and Section:** BSIT - [SECTION]  
 **Subject:** Web System and Technologies 2
 
 ## Project Description
@@ -18,6 +18,8 @@ A web app that helps students organize tasks, set priorities, track study hours,
 - Add, complete, undo, and delete tasks
 - Priority levels and study hours
 - Progress summary
+- Tasks stay saved after refreshing the page
+- Filter (All, Pending, Done) and search tasks
 
 ## How to Run
 1. `composer install` and `npm install`
